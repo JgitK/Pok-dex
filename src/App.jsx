@@ -5,6 +5,8 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import * as d3 from "d3"
 
+import FilterPill from './FilterPill';
+
 const pokemons = [
   { id: 1, name: "Bulbasaur", type: "Grass", hp: 45, attack: 49 },
   { id: 4, name: "Charmander", type: "Fire", hp: 39, attack: 52 },
@@ -27,6 +29,13 @@ const pokemons = [
   { id: 130, name: "Gyarados", type: "Water", hp: 95, attack: 125 },
   { id: 148, name: "Dragonair", type: "Dragon", hp: 61, attack: 84 },
 ];
+
+  const [pokemon, setPokemon] = useState([]);
+    const [selectedType, setSelectedType] = useState(null);
+
+    const filtered = (p) => p.type.includes(selectedType);
+
+    const visible = selectedType ? pokemon.filter(filtered) : pokemon;
 
 // Sprite image URL pattern:
 // `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`
